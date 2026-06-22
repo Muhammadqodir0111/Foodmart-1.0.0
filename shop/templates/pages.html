@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <h2 class="fw-bold mb-4 text-center">Siz qidirayotgan barcha sahifalar</h2>
+    <p class="text-muted text-center mb-5">FoodMart do'konimizning barcha ichki bo'limlariga oson o'tish:</p>
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        <div class="col">
+            <div class="card p-3 shadow-sm h-100">
+                <h5>Xarid Bo'limlari</h5>
+                <ul class="list-unstyled mt-3">
+                    <li><a href="{% url 'women' %}" class="text-decoration-none text-dark">&rarr; Ayollar kiyimlari</a></li>
+                    <li><a href="{% url 'men' %}" class="text-decoration-none text-dark">&rarr; Erkaklar kiyimlari</a></li>
+                    <li><a href="{% url 'kids' %}" class="text-decoration-none text-dark">&rarr; Bolalar bo'limi</a></li>
+                    <li><a href="{% url 'accessories' %}" class="text-decoration-none text-dark">&rarr; Aksessuarlar</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card p-3 shadow-sm h-100">
+                <h5>Mijozlar Uchun</h5>
+                <ul class="list-unstyled mt-3">
+                    <li><a href="{% url 'cart_detail' %}" class="text-decoration-none text-dark">&rarr; Mening Savatcham</a></li>
+                    <li><a href="{% url 'contact' %}" class="text-decoration-none text-dark">&rarr; Biz bilan bog'lanish (Aloqa)</a></li>
+                    <li><a href="{% url 'brand' %}" class="text-decoration-none text-dark">&rarr; Hamkor Brendlarimiz</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="col">
+            <div class="card p-3 shadow-sm h-100">
+                <h5>Yangiliklar</h5>
+                <ul class="list-unstyled mt-3">
+                    <li><a href="{% url 'blog' %}" class="text-decoration-none text-dark">&rarr; Bizning Blog</a></li>
+                    <li><a href="{% url 'sale' %}" class="text-decoration-none text-danger fw-bold">&rarr; Chegirmalar va Aksiyalar</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <h2 class="fw-bold mb-4">Bizning so'nggi blog maqolalarimiz</h2>
+    <div class="row g-4">
+        {% for blog in blogs %}
+            <div class="col-md-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="card-img-top" style="height: 220px; object-fit: cover;">
+                    <div class="card-body">
+                        <span class="badge bg-secondary mb-2">{{ blog.category_name }}</span>
+                        <h5 class="fw-bold card-title">{{ blog.title }}</h5>
+                        <p class="text-muted small">{{ blog.created_at|date:"Y-m-d" }}</p>
+                        <p class="card-text text-muted">{{ blog.content|truncatewords:15 }}</p>
+                        <a href="{% url 'blog_detail' blog.pk %}" class="btn btn-outline-dark btn-sm">Batafsil o'qish &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center my-5">
+                <p class="text-muted fs-5">Hozircha bloglar yozilmagan.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

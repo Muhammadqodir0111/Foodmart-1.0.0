@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <h2 class="fw-bold text-danger mb-4">Ayni paytdagi chegirmali mahsulotlar</h2>
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        {% for product in products %}
+            <div class="col">
+                <div class="product-card position-relative">
+                    <span class="badge badge-discount">-{{ product.discount }}%</span>
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid">
+                    <h5 class="fw-bold text-start">{{ product.name }}</h5>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="fs-5 fw-bold text-danger">${{ product.price }}</span>
+                        <a href="{% url 'cart_detail' %}" class="btn btn-success btn-sm">Sotib olish</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center my-5">
+                <p class="text-muted fs-5">Hozircha chegirmali mahsulotlar mavjud emas.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

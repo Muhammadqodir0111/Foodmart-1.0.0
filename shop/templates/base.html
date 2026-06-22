@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FoodMart - Onlayn Do'kon</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .product-card { border: 1px solid #eee; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; background: #fff; }
+        .product-card img { max-height: 150px; object-fit: contain; margin-bottom: 15px; }
+        .badge-discount { background-color: #e53935; color: white; position: absolute; top: 10px; left: 10px; }
+    </style>
+</head>
+<body>
+    <header class="py-3 border-bottom bg-white sticky-top">
+        <div class="container d-flex justify-content-between align-items-center">
+            <a href="{% url 'home' %}" class="fs-3 fw-bold text-dark text-decoration-none">FOOD<span class="text-warning">MART</span></a>
+            <div class="d-flex w-50">
+                <input type="text" class="form-control" placeholder="Mahsulotlarni qidiring...">
+            </div>
+            <div>
+                <a href="{% url 'cart_detail' %}" class="btn btn-outline-dark position-relative">
+                    Savatchangiz
+                </a>
+            </div>
+        </div>
+    </header>
+    <nav class="py-2 bg-light border-bottom">
+        <div class="container">
+            <ul class="nav">
+                <li class="nav-item"><a href="{% url 'home' %}" class="nav-link text-dark fw-bold">Bosh sahifa</a></li>
+                <li class="nav-item"><a href="{% url 'women' %}" class="nav-link text-dark">Ayollar</a></li>
+                <li class="nav-item"><a href="{% url 'men' %}" class="nav-link text-dark">Erkaklar</a></li>
+                <li class="nav-item"><a href="{% url 'kids' %}" class="nav-link text-dark">Bolalar</a></li>
+                <li class="nav-item"><a href="{% url 'accessories' %}" class="nav-link text-dark">Aksessuarlar</a></li>
+                <li class="nav-item"><a href="{% url 'brand' %}" class="nav-link text-dark">Brend</a></li>
+                <li class="nav-item"><a href="{% url 'sale' %}" class="nav-link text-danger fw-bold">Sotuv/Chegirma</a></li>
+                <li class="nav-item"><a href="{% url 'blog' %}" class="nav-link text-dark">Blog</a></li>
+                <li class="nav-item"><a href="{% url 'contact' %}" class="nav-link text-dark">Aloqa</a></li>
+            </ul>
+        </div>
+    </nav>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer class="bg-dark text-white py-5 mt-5">
+        <div class="container text-center">
+            <p>&copy; 2026 Foodmart Grocery Store. Barcha huquqlar himoyalangan.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

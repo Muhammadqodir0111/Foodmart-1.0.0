@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="container my-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Barcha mahsulotlar katalogi</h2>
+        <span class="text-muted">Jami: {{ products.count }} ta mahsulot</span>
+    </div>
+    <div class="row row-cols-1 row-cols-md-4 g-4">
+        {% for product in products %}
+            <div class="col">
+                <div class="product-card position-relative shadow-sm border p-3 rounded bg-white">
+                    {% if product.discount > 0 %}
+                        <span class="badge badge-discount bg-danger position-absolute top-0 start-0 m-2">-{{ product.discount }}%</span>
+                    {% endif %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}" class="img-fluid mb-2" style="height: 160px; object-fit: contain;">
+                    <h6 class="fw-bold text-dark text-start">{{ product.name }}</h6>
+                    <p class="text-muted small mb-1">Kategoriya: {{ product.category.name }}</p>
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+                        <span class="fs-5 fw-bold">${{ product.price }}</span>
+                        <a href="{% url 'cart_detail' %}" class="btn btn-success btn-sm">Sotib olish</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col-12 text-center my-5">
+                <p class="text-muted fs-5">Hozircha bazada birorta ham mahsulot yo'q.</p>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
